@@ -11,6 +11,8 @@ const categories = [
   { slug: "tui-xach", image: "https://picsum.photos/id/152/900/900" },
 ] as const;
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const featuredProducts = await getFeaturedProducts(8);
 
