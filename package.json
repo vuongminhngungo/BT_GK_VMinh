@@ -1,0 +1,14 @@
+{
+  "name": "baitap-giuaky-root",
+  "private": true,
+  "workspaces": [
+    "fashion-viet"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace fashion-viet",
+    "build": "npm run build --workspace fashion-viet",
+    "start": "npm run start --workspace fashion-viet",
+    "lint": "npm run lint --workspace fashion-viet",
+    "seed": "npm run seed --workspace fashion-viet"
+  }
+}
