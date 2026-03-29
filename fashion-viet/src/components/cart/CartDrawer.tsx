@@ -19,7 +19,9 @@ export function CartDrawer({ children }: { children: ReactNode }) {
 
   return (
     <Sheet>
-      <SheetTrigger>{children}</SheetTrigger>
+      <SheetTrigger render={<div className="inline-flex" />}>
+        {children}
+      </SheetTrigger>
       <SheetContent side="right" className="w-full max-w-md">
         <SheetHeader>
           <SheetTitle>Giỏ hàng của bạn</SheetTitle>
