@@ -19,7 +19,10 @@ export function CartDrawer({ children }: { children: ReactNode }) {
 
   return (
     <Sheet>
-      <SheetTrigger render={<div className="inline-flex" />}>
+      <SheetTrigger
+        nativeButton={false}
+        render={<div className="inline-flex" />}
+      >
         {children}
       </SheetTrigger>
       <SheetContent side="right" className="w-full max-w-md">

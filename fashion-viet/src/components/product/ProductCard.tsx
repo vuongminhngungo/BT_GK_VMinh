@@ -8,14 +8,15 @@ import type { Product } from "@/types";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Card className="overflow-hidden border border-zinc-200 py-0 transition-all hover:-translate-y-1 hover:shadow-xl">
+    <Card className="group/card overflow-hidden border border-zinc-200/80 bg-white py-0 transition-all duration-300 hover:-translate-y-1.5 hover:border-zinc-300 hover:shadow-2xl">
       <Link href={`/products/${product.slug}`} className="block">
-        <div className="relative aspect-square overflow-hidden">
+        <div className="relative aspect-square overflow-hidden bg-zinc-100">
           <Image
             src={product.images[0] ?? "https://picsum.photos/id/96/800/800"}
             alt={product.name}
             fill
-            className="object-cover transition-transform duration-300 hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover/card:scale-110"
           />
         </div>
       </Link>
@@ -30,12 +31,14 @@ export function ProductCard({ product }: { product: Product }) {
         >
           {product.name}
         </Link>
-        <p className="text-base font-bold">{formatPrice(product.price)}</p>
+        <p className="text-lg font-bold tracking-tight">
+          {formatPrice(product.price)}
+        </p>
       </CardContent>
 
       <CardFooter className="border-0 bg-transparent p-4 pt-0">
         <Link href={`/products/${product.slug}`} className="w-full">
-          <Button className="w-full bg-[#7a1f2a] text-white hover:bg-[#651924]">
+          <Button className="w-full rounded-full bg-[#7a1f2a] text-white transition-all duration-300 hover:bg-[#651924] hover:shadow-lg">
             Xem chi tiết
           </Button>
         </Link>

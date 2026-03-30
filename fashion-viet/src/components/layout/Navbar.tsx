@@ -12,38 +12,44 @@ import { useCartStore } from "@/store/cartStore";
 export function Navbar() {
   const router = useRouter();
   const [keyword, setKeyword] = useState("");
-  const totalItems = useCartStore((state) => state.totalItems());
+  const items = useCartStore((state) => state.items);
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4">
+    <header className="glass sticky top-0 z-50 border-b border-zinc-200/80">
+      <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-3 px-4">
         <Link
           href="/"
-          className="flex items-center gap-2 font-semibold tracking-wide"
+          className="group flex items-center gap-2 font-semibold tracking-[0.12em]"
         >
           <Shirt className="size-5 text-[#7a1f2a]" />
-          <span>FASHION VIET</span>
+          <span className="text-sm transition-transform duration-300 group-hover:-translate-y-0.5 sm:text-base">
+            FASHION VIET
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm md:flex">
-          <Link href="/" className="transition-colors hover:text-[#7a1f2a]">
+        <nav className="hidden items-center gap-6 text-[13px] uppercase tracking-[0.16em] md:flex">
+          <Link
+            href="/"
+            className="transition-all duration-200 hover:-translate-y-0.5 hover:text-[#7a1f2a]"
+          >
             Trang chủ
           </Link>
           <Link
             href="/products"
-            className="transition-colors hover:text-[#7a1f2a]"
+            className="transition-all duration-200 hover:-translate-y-0.5 hover:text-[#7a1f2a]"
           >
             Sản phẩm
           </Link>
           <Link
             href="/login"
-            className="transition-colors hover:text-[#7a1f2a]"
+            className="transition-all duration-200 hover:-translate-y-0.5 hover:text-[#7a1f2a]"
           >
             Đăng nhập
           </Link>
           <Link
             href="/register"
-            className="transition-colors hover:text-[#7a1f2a]"
+            className="transition-all duration-200 hover:-translate-y-0.5 hover:text-[#7a1f2a]"
           >
             Đăng ký
           </Link>
@@ -64,7 +70,7 @@ export function Navbar() {
               value={keyword}
               onChange={(event) => setKeyword(event.target.value)}
               placeholder="Tìm sản phẩm..."
-              className="w-56"
+              className="h-9 w-56 rounded-full border-zinc-300 bg-white/80"
             />
             <Button
               type="submit"
@@ -77,14 +83,18 @@ export function Navbar() {
           </form>
 
           <CartDrawer>
-            <Button variant="outline" className="gap-2">
+            <Button
+              variant="outline"
+              className="h-9 gap-2 rounded-full border-zinc-300 bg-white/80 px-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+            >
               <ShoppingBag className="size-4" />
               <span className="hidden sm:inline">Giỏ hàng</span>
-              {totalItems > 0 ? (
-                <span className="rounded-full bg-[#7a1f2a] px-2 py-0.5 text-xs text-white">
-                  {totalItems}
-                </span>
-              ) : null}
+              <span
+                suppressHydrationWarning
+                className="rounded-full bg-[#7a1f2a] px-2 py-0.5 text-xs text-white"
+              >
+                {totalItems}
+              </span>
             </Button>
           </CartDrawer>
 

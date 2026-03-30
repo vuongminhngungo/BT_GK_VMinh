@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -15,11 +15,10 @@ model Product {
   category    String
   description String
 
-  // SQLite không hỗ trợ scalar list trực tiếp,
-  // dùng Json để lưu mảng chuỗi: ["..."]
-  images Json
-  colors Json
-  sizes  Json
+  // PostgreSQL hỗ trợ mảng chuỗi trực tiếp
+  images String[]
+  colors String[]
+  sizes  String[]
 
   stock     Int      @default(0)
   createdAt DateTime @default(now())

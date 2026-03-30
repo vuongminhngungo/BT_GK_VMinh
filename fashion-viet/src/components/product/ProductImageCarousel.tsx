@@ -21,11 +21,12 @@ export function ProductImageCarousel({
       <CarouselContent>
         {images.map((image, index) => (
           <CarouselItem key={`${image}-${index}`}>
-            <div className="relative aspect-square overflow-hidden rounded-xl border">
+            <div className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
               <Image
                 src={image}
                 alt={`${name} - ảnh ${index + 1}`}
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
